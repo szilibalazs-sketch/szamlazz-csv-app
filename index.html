@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Számlázz.hu CSV készítő</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Számlázz.hu tömeges számla</p>
+          <h1>CSV készítő számlaolvasóval</h1>
+        </div>
+        <div class="actions">
+          <button id="resetButton" class="icon-button" type="button" title="Alapadatok visszaállítása" aria-label="Alapadatok visszaállítása">
+            ↺
+          </button>
+          <button id="downloadButton" class="primary-button" type="button">CSV letöltése</button>
+        </div>
+      </header>
+
+      <section class="import-panel">
+        <div class="import-copy">
+          <h2>PDF vagy fotó beolvasása</h2>
+          <p>Feltöltés után az app megpróbálja kinyerni a számlából a tételeket, dátumokat és összegeket. A kapott táblát mindig nézd át letöltés előtt.</p>
+        </div>
+        <div class="import-controls">
+          <input id="invoiceFile" type="file" accept=".pdf,image/*" />
+          <button id="scanButton" class="secondary-button" type="button">Számla beolvasása</button>
+          <button id="useExtractedButton" class="secondary-button" type="button" disabled>Kinyert tételek használata</button>
+        </div>
+        <div class="scan-status" id="scanStatus">Nincs feltöltött fájl.</div>
+        <details class="text-preview">
+          <summary>Kinyert nyers szöveg</summary>
+          <textarea id="rawText" rows="9" spellcheck="false"></textarea>
+        </details>
+      </section>
+
+      <section class="summary-grid" aria-label="Összesítő">
+        <div class="metric">
+          <span>Nettó</span>
+          <strong id="netTotal">0 Ft</strong>
+        </div>
+        <div class="metric">
+          <span>Áfa</span>
+          <strong id="vatTotal">0 Ft</strong>
+        </div>
+        <div class="metric accent">
+          <span>Bruttó</span>
+          <strong id="grossTotal">0 Ft</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <h2>Számlafej</h2>
+          <label>
+            Vevő neve
+            <input id="buyerName" autocomplete="name" />
+          </label>
+          <div class="field-row">
+            <label>
+              Irányítószám
+              <input id="buyerZip" inputmode="numeric" />
+            </label>
+            <label>
+              Település
+              <input id="buyerCity" />
+            </label>
+          </div>
+          <label>
+            Cím
+            <input id="buyerAddress" />
+          </label>
+          <label>
+            Fizetési mód
+            <select id="paymentMethod">
+              <option>utánvét</option>
+              <option>átutalás</option>
+              <option>készpénz</option>
+              <option>bankkártya</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label>
+              Kelt
+              <input id="issueDate" type="date" />
+            </label>
+            <label>
+              Teljesítés
+              <input id="fulfillmentDate" type="date" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              Fizetési határidő
+              <input id="dueDate" type="date" />
+            </label>
+            <label>
+              Áfa %
+              <input id="vatRate" type="number" min="0" max="100" step="1" />
+            </label>
+          </div>
+          <label>
+            Rendelésszám
+            <input id="orderNumber" />
+          </label>
+          <label>
+            Megjegyzés
+            <textarea id="invoiceNote" rows="5"></textarea>
+          </label>
+        </aside>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <h2>Tételek</h2>
+            <button id="addItemButton" class="secondary-button" type="button">Tétel hozzáadása</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tétel megnevezés</th>
+                  <th>Menny.</th>
+                  <th>Nettó egységár</th>
+                  <th>Áfa</th>
+                  <th>Bruttó</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
